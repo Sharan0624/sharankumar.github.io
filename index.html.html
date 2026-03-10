@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharan Kumar — Salesforce Marketing Cloud & Pardot Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --blue: #1B4F8A;
+    --accent: #00C2FF;
+    --accent2: #38E8C6;
+    --white: #F0F4FF;
+    --gray: #8FA3C0;
+    --card: #0E1E35;
+    --border: rgba(0,194,255,0.15);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:0; opacity:0.4;
+  }
+  .orb { position:fixed; border-radius:50%; filter:blur(120px); pointer-events:none; z-index:0; }
+  .orb-1 { width:600px;height:600px;background:#1B4F8A;top:-200px;left:-200px;opacity:0.2; }
+  .orb-2 { width:400px;height:400px;background:#00C2FF;bottom:20%;right:-100px;opacity:0.15; }
+  .orb-3 { width:300px;height:300px;background:#38E8C6;top:50%;left:40%;opacity:0.08; }
+
+  nav {
+    position:fixed; top:0;left:0;right:0; z-index:100;
+    padding:18px 60px;
+    display:flex; align-items:center; justify-content:space-between;
+    background:rgba(10,22,40,0.75);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.2rem; color:var(--accent); text-decoration:none; letter-spacing:0.06em; }
+  .nav-links { display:flex; gap:32px; }
+  .nav-links a { color:var(--gray); text-decoration:none; font-size:0.82rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; transition:color 0.3s; }
+  .nav-links a:hover { color:var(--accent); }
+
+  section { position:relative; z-index:1; }
+
+  #hero { min-height:100vh; display:flex; align-items:center; padding:120px 60px 80px; max-width:1200px; margin:0 auto; }
+  .hero-inner { max-width:780px; }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(0,194,255,0.08); border:1px solid rgba(0,194,255,0.25);
+    border-radius:100px; padding:6px 18px; font-size:0.78rem; color:var(--accent);
+    letter-spacing:0.12em; text-transform:uppercase; font-weight:600; margin-bottom:32px;
+    animation:fadeUp 0.8s ease both;
+  }
+  .hero-badge::before { content:''; width:7px; height:7px; background:var(--accent); border-radius:50%; animation:blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.3;transform:scale(1.5)} }
+  h1 { font-family:'Syne',sans-serif; font-size:clamp(3.2rem,7vw,5.8rem); font-weight:800; line-height:1.0; letter-spacing:-0.025em; margin-bottom:14px; animation:fadeUp 0.8s 0.1s ease both; }
+  .name-accent { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .hero-title { font-family:'Syne',sans-serif; font-size:clamp(1rem,2.2vw,1.3rem); font-weight:600; color:var(--gray); margin-bottom:24px; letter-spacing:0.02em; animation:fadeUp 0.8s 0.2s ease both; }
+  .hero-desc { font-size:1.05rem; color:#7A96B8; max-width:600px; line-height:1.8; margin-bottom:44px; font-weight:300; animation:fadeUp 0.8s 0.3s ease both; }
+  .hero-cta { display:flex; gap:16px; flex-wrap:wrap; animation:fadeUp 0.8s 0.4s ease both; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:13px 30px; border-radius:8px; font-family:'Syne',sans-serif; font-weight:700; font-size:0.85rem; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; border:none; cursor:pointer; transition:all 0.3s; }
+  .btn-primary { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:var(--navy); }
+  .btn-primary:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(0,194,255,0.3); }
+  .btn-secondary { background:transparent; color:var(--white); border:1px solid var(--border); }
+  .btn-secondary:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-3px); }
+  .hero-stats { display:flex; gap:48px; margin-top:72px; padding-top:40px; border-top:1px solid var(--border); animation:fadeUp 0.8s 0.5s ease both; }
+  .stat { display:flex; flex-direction:column; gap:4px; }
+  .stat-num { font-family:'Syne',sans-serif; font-size:2.2rem; font-weight:800; color:var(--accent); line-height:1; }
+  .stat-label { font-size:0.75rem; color:var(--gray); text-transform:uppercase; letter-spacing:0.12em; }
+
+  .section-label { display:inline-block; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.22em; color:var(--accent); font-weight:700; margin-bottom:14px; }
+  .section-title { font-family:'Syne',sans-serif; font-size:clamp(2rem,3.5vw,2.8rem); font-weight:800; letter-spacing:-0.02em; line-height:1.15; margin-bottom:52px; }
+
+  #about { padding:120px 60px; max-width:1200px; margin:0 auto; }
+  .about-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:start; }
+  .about-text p { color:#7A96B8; margin-bottom:18px; font-weight:300; font-size:1rem; line-height:1.8; }
+  .about-text p strong { color:var(--white); font-weight:500; }
+  .highlight-cards { display:flex; flex-direction:column; gap:14px; }
+  .hcard { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 22px; display:flex; gap:14px; align-items:flex-start; transition:border-color 0.3s,transform 0.3s; }
+  .hcard:hover { border-color:var(--accent); transform:translateX(6px); }
+  .hcard-icon { width:38px; height:38px; background:rgba(0,194,255,0.1); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+  .hcard-text h4 { font-family:'Syne',sans-serif; font-size:0.9rem; font-weight:700; margin-bottom:3px; }
+  .hcard-text p { color:var(--gray); font-size:0.82rem; margin:0; font-weight:400; }
+
+  #skills { padding:120px 60px; background:linear-gradient(180deg,transparent,rgba(27,79,138,0.07),transparent); }
+  .skills-inner { max-width:1200px; margin:0 auto; }
+  .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-top:52px; }
+  .sgroup { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:26px; transition:border-color 0.3s; }
+  .sgroup:hover { border-color:var(--accent); }
+  .sgroup-title { font-family:'Syne',sans-serif; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.18em; color:var(--accent); font-weight:700; margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+  .sgroup-title::after { content:''; flex:1; height:1px; background:var(--border); }
+  .stags { display:flex; flex-wrap:wrap; gap:8px; }
+  .stag { background:rgba(0,194,255,0.06); border:1px solid rgba(0,194,255,0.14); border-radius:6px; padding:5px 11px; font-size:0.8rem; color:var(--white); transition:all 0.25s; cursor:default; }
+  .stag:hover { background:rgba(0,194,255,0.15); border-color:var(--accent); color:var(--accent); }
+
+  #experience { padding:120px 60px; max-width:1200px; margin:0 auto; }
+  .timeline { position:relative; margin-top:52px; }
+  .timeline::before { content:''; position:absolute; left:0; top:8px; bottom:0; width:1px; background:linear-gradient(180deg,var(--accent) 0%,transparent 100%); }
+  .titem { padding-left:46px; margin-bottom:52px; position:relative; }
+  .tdot { position:absolute; left:-6px; top:10px; width:13px; height:13px; background:var(--accent); border-radius:50%; box-shadow:0 0 0 4px rgba(0,194,255,0.15); }
+  .tdot.current { animation:pdot 2s infinite; }
+  @keyframes pdot { 0%,100%{box-shadow:0 0 0 4px rgba(0,194,255,0.15)} 50%{box-shadow:0 0 0 9px rgba(0,194,255,0.05)} }
+  .trole { font-family:'Syne',sans-serif; font-size:1.25rem; font-weight:700; margin-bottom:4px; }
+  .tcompany { font-size:0.95rem; font-weight:500; color:var(--accent); margin-bottom:6px; }
+  .tmeta { display:flex; gap:18px; font-size:0.8rem; color:var(--gray); flex-wrap:wrap; }
+  .tbody { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 26px; margin-top:14px; }
+  .tbullets { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .tbullets li { display:flex; gap:12px; font-size:0.88rem; color:#7A96B8; font-weight:300; line-height:1.65; }
+  .tbullets li::before { content:'▸'; color:var(--accent2); flex-shrink:0; margin-top:2px; font-size:0.8rem; }
+  .tbullets li strong { color:var(--white); font-weight:500; }
+  .ttags { display:flex; flex-wrap:wrap; gap:7px; margin-top:18px; padding-top:16px; border-top:1px solid var(--border); }
+  .ttag { font-size:0.72rem; padding:3px 10px; border-radius:4px; background:rgba(56,232,198,0.07); color:var(--accent2); border:1px solid rgba(56,232,198,0.14); }
+
+  #opento { padding:100px 60px; background:linear-gradient(135deg,rgba(27,79,138,0.18),rgba(0,194,255,0.04)); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .opento-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .opento-text .section-title { margin-bottom:16px; }
+  .opento-text > p { color:var(--gray); font-weight:300; font-size:0.98rem; margin-bottom:28px; line-height:1.75; }
+  .mcards { display:flex; flex-direction:column; gap:14px; }
+  .mcard { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 22px; display:flex; align-items:center; gap:18px; transition:all 0.3s; }
+  .mcard:hover { border-color:var(--accent); transform:translateX(8px); }
+  .mflag { font-size:1.7rem; }
+  .minfo h4 { font-family:'Syne',sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:2px; }
+  .minfo p { font-size:0.8rem; color:var(--gray); margin:0; }
+
+  #education { padding:120px 60px; max-width:1200px; margin:0 auto; }
+  .edu-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:36px; display:flex; gap:28px; align-items:flex-start; margin-top:52px; max-width:640px; transition:border-color 0.3s; }
+  .edu-card:hover { border-color:var(--accent); }
+  .edu-icon { width:56px; height:56px; background:linear-gradient(135deg,rgba(0,194,255,0.12),rgba(56,232,198,0.08)); border:1px solid rgba(0,194,255,0.22); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0; }
+  .edu-info h3 { font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:5px; }
+  .edu-info .edu-school { color:var(--accent); font-size:0.9rem; font-weight:500; margin-bottom:6px; }
+  .edu-info .edu-year { color:var(--gray); font-size:0.82rem; }
+
+  footer { padding:50px 60px; max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border); }
+  .footer-left .fn { font-family:'Syne',sans-serif; font-size:1.05rem; font-weight:800; }
+  .footer-left .fs { font-size:0.8rem; color:var(--gray); margin-top:4px; }
+  .footer-right { display:flex; gap:20px; }
+  .footer-right a { color:var(--gray); font-size:0.82rem; text-decoration:none; transition:color 0.3s; }
+  .footer-right a:hover { color:var(--accent); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+  .reveal { opacity:1; transform:none; transition:opacity 0.7s ease,transform 0.7s ease; }
+
+  ::-webkit-scrollbar { width:4px; }
+  ::-webkit-scrollbar-track { background:var(--navy); }
+  ::-webkit-scrollbar-thumb { background:var(--blue); border-radius:4px; }
+
+  @media(max-width:900px){
+    nav { padding:16px 20px; }
+    .nav-links { display:none; }
+    #hero,#about,#experience,#education,footer { padding:80px 20px; }
+    #skills { padding:80px 20px; }
+    #opento { padding:80px 20px; }
+    .about-grid,.opento-inner { grid-template-columns:1fr; gap:40px; }
+    .hero-stats { gap:24px; flex-wrap:wrap; }
+    footer { flex-direction:column; gap:20px; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<nav>
+  <a href="#hero" class="nav-logo">SK</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#opento">Open To</a>
+    <a href="#education">Education</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Available for new opportunities</div>
+    <h1>
+      <span style="display:block;">Sharan</span>
+      <span style="display:block;" class="name-accent">Kumar</span>
+    </h1>
+    <p class="hero-title">Salesforce Marketing Cloud &amp; Pardot Specialist</p>
+    <p class="hero-desc">I build intelligent, data-driven marketing automation systems using Salesforce Marketing Cloud and Pardot — from AMPScript-powered dynamic emails to complex multi-step journey orchestration and real-time audience intelligence.</p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">View Experience ↓</a>
+      <a href="#skills" class="btn btn-secondary">Explore Skills</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Years Experience</span></div>
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">Companies</span></div>
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">Global Markets</span></div>
+      <div class="stat"><span class="stat-num">29+</span><span class="stat-label">Core Skills</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label reveal">About Me</div>
+  <h2 class="section-title reveal">Marketing automation,<br>engineered with precision.</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a <strong>Salesforce Marketing Cloud &amp; Pardot Specialist</strong> with 3+ years of experience turning complex marketing requirements into scalable, automated customer journeys that drive real engagement.</p>
+      <p>My background in <strong>Mechatronics Engineering</strong> gives me a systems-thinking mindset — I apply this to every campaign, from architecting data models in Contact Builder to writing <strong>AMPScript logic</strong> for hyper-personalised email content at scale.</p>
+      <p>I've worked across healthcare, IP services, and web tech — including AR operations in healthcare revenue cycle management and AI-powered audience targeting with <strong>6Sense, Bombora &amp; Pathfactory</strong>.</p>
+      <p>Currently open to <strong>Senior SFMC/Pardot Specialist</strong> and <strong>Marketing Automation Consultant</strong> roles across India, the EU, and the Americas.</p>
+    </div>
+    <div class="highlight-cards reveal">
+      <div class="hcard">
+        <div class="hcard-icon">⚡</div>
+        <div class="hcard-text">
+          <h4>Full-Stack SFMC</h4>
+          <p>Journey Builder, Automation Studio, Content Builder, Mobile &amp; Advertising Studio</p>
+        </div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-icon">🎯</div>
+        <div class="hcard-text">
+          <h4>Pardot / Account Engagement</h4>
+          <p>Engagement Studio, segmentation, forms, A/B &amp; multivariate testing</p>
+        </div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-icon">💡</div>
+        <div class="hcard-text">
+          <h4>AMPScript &amp; Dynamic Content</h4>
+          <p>Personalised emails at scale using data-driven logic and conditional rendering</p>
+        </div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-icon">🔐</div>
+        <div class="hcard-text">
+          <h4>GDPR &amp; Data Compliance</h4>
+          <p>Data retention policies, consent management, and compliant campaign execution</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-inner">
+    <div class="section-label reveal">Expertise</div>
+    <h2 class="section-title reveal">Skills &amp; Technologies</h2>
+    <div class="skills-grid">
+      <div class="sgroup reveal">
+        <div class="sgroup-title">Salesforce Marketing Cloud</div>
+        <div class="stags">
+          <span class="stag">Journey Builder</span><span class="stag">Automation Studio</span>
+          <span class="stag">Content Builder</span><span class="stag">Email Studio</span>
+          <span class="stag">Mobile Studio</span><span class="stag">Advertising Studio</span>
+          <span class="stag">Contact Builder</span><span class="stag">Data Extensions</span>
+          <span class="stag">Query Studio</span>
+        </div>
+      </div>
+      <div class="sgroup reveal">
+        <div class="sgroup-title">Pardot / Account Engagement</div>
+        <div class="stags">
+          <span class="stag">Engagement Studio</span><span class="stag">Segmentation Lists</span>
+          <span class="stag">A/B Testing</span><span class="stag">Multivariate Tests</span>
+          <span class="stag">Forms &amp; Form Handlers</span><span class="stag">Email Templates</span>
+          <span class="stag">KPI Dashboards</span><span class="stag">Survey Forms</span>
+        </div>
+      </div>
+      <div class="sgroup reveal">
+        <div class="sgroup-title">Development &amp; Data</div>
+        <div class="stags">
+          <span class="stag">AMPScript</span><span class="stag">SQL / SOQL</span>
+          <span class="stag">HTML / CSS / JS</span><span class="stag">DMO &amp; DLO (Data Cloud)</span>
+          <span class="stag">Data Validation</span><span class="stag">GDPR Compliance</span>
+          <span class="stag">Batch Class Testing</span>
+        </div>
+      </div>
+      <div class="sgroup reveal">
+        <div class="sgroup-title">AI, Tools &amp; Integrations</div>
+        <div class="stags">
+          <span class="stag">6Sense</span><span class="stag">Bombora</span>
+          <span class="stag">Pathfactory</span><span class="stag">Salesforce CRM</span>
+          <span class="stag">Sales Cloud</span><span class="stag">Salesforce Connect</span>
+          <span class="stag">JIRA</span><span class="stag">SurveyMonkey</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label reveal">Career</div>
+  <h2 class="section-title reveal">Professional Experience</h2>
+
+  <div class="timeline">
+
+    <!-- Aintiram -->
+    <div class="titem reveal">
+      <div class="tdot current"></div>
+      <div class="trole">Marketing Cloud &amp; Pardot Specialist</div>
+      <div class="tcompany">Aintiram Web Tech</div>
+      <div class="tmeta">
+        <span>📅 Jul 2025 – Present · 9 mos</span>
+        <span>📍 Coimbatore, India (On-site)</span>
+        <span>💼 Full-time</span>
+      </div>
+      <div class="tbody">
+        <ul class="tbullets">
+          <li><span>Build responsive Marketing Cloud Account Engagement emails using <strong>HTML, CSS &amp; JS</strong> with AMPScript for dynamic, personalised content.</span></li>
+          <li><span>Design and execute <strong>A/B and multivariate tests</strong> in Pardot to optimise engagement and conversion rates.</span></li>
+          <li><span>Create and manage <strong>Segmentation &amp; Audience Lists</strong> using rule-based criteria and imported spreadsheet data.</span></li>
+          <li><span>Orchestrate automated journeys using <strong>Engagement Studio</strong> (Pardot) and <strong>Automation Studio</strong> (SFMC).</span></li>
+          <li><span>Build and maintain <strong>SFMC Data Extensions</strong>; manage import/export activities including File Transfer, Import, and Copy Activity.</span></li>
+          <li><span>Write <strong>SQL queries in Query Studio</strong> to visualise Data Views (Opens, Bounces, Subscribes, etc.).</span></li>
+          <li><span>Configure <strong>Attribute Groups &amp; Contact Builder</strong> to maintain a unified customer view in SFMC.</span></li>
+          <li><span>Leverage <strong>Bombora, 6Sense &amp; Pathfactory</strong> for AI-powered audience intelligence and responsive content tracking.</span></li>
+          <li><span>Manage <strong>SMS, push notifications &amp; paid social</strong> campaigns via Mobile Studio and Advertising Studio (LinkedIn &amp; Facebook).</span></li>
+          <li><span>Build <strong>lead-generation Forms &amp; Form Handlers</strong> in Pardot for seamless external website integration.</span></li>
+          <li><span>Maintain <strong>Sales Cloud CRM integration</strong> for prospect syncing between Pardot and SFMC via Salesforce Connect.</span></li>
+          <li><span>Create <strong>KPI reports and financial-year dashboards</strong> using Pardot and SFMC reporting tools.</span></li>
+          <li><span>Ensure <strong>data retention and GDPR compliance</strong> across all campaign and data activities.</span></li>
+          <li><span>Conduct <strong>rendering tests</strong> across email clients and devices to guarantee deliverability and UX consistency.</span></li>
+          <li><span>Implemented <strong>Salesforce Data Cloud</strong> end-to-end — ingested data from multiple sources, mapped fields to <strong>DMOs &amp; DLOs</strong>, and established data streams for real-time unified customer profiles.</span></li>
+          <li><span>Built and published <strong>Data Cloud Segments</strong> using filter criteria and <strong>Calculated Insights</strong>; activated segments directly into SFMC Journey Builder as entry sources for personalised automation.</span></li>
+          <li><span>Configured <strong>Identity Resolution</strong> rulesets (matching &amp; reconciliation rules) to merge fragmented contact records into a single unified individual profile across channels.</span></li>
+          <li><span>Set up <strong>Data Cloud Activation Targets</strong> linked to SFMC, enabling seamless real-time audience sync between Data Cloud and Marketing Cloud for dynamic campaign execution.</span></li>
+        </ul>
+        <div class="ttags">
+          <span class="ttag">SFMC</span><span class="ttag">Pardot</span><span class="ttag">AMPScript</span>
+          <span class="ttag">Journey Builder</span><span class="ttag">SQL</span><span class="ttag">6Sense</span>
+          <span class="ttag">Bombora</span><span class="ttag">GDPR</span><span class="ttag">Data Cloud</span>
+          <span class="ttag">DMO / DLO</span><span class="ttag">Identity Resolution</span><span class="ttag">Calculated Insights</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Omega Healthcare — CORRECTED to AR Analyst -->
+    <div class="titem reveal">
+      <div class="tdot"></div>
+      <div class="trole">AR Analyst</div>
+      <div class="tcompany">Omega Healthcare Management Services</div>
+      <div class="tmeta">
+        <span>📅 Oct 2024 – May 2025 · 8 mos</span>
+        <span>📍 Remote</span>
+        <span>💼 Full-time</span>
+      </div>
+      <div class="tbody">
+        <ul class="tbullets">
+          <li><span>Managed <strong>Accounts Receivable (AR) operations</strong> for healthcare clients, ensuring timely follow-up on outstanding claims and payments.</span></li>
+          <li><span>Handled <strong>denial management</strong> — analysing, appealing, and resolving denied medical claims to maximise revenue recovery.</span></li>
+          <li><span>Coordinated with insurance payers and internal teams to resolve billing discrepancies and expedite claim adjudication.</span></li>
+          <li><span>Maintained accurate <strong>AR ageing reports</strong> and tracked key metrics including Days in AR, collection rates, and denial rates.</span></li>
+          <li><span>Performed <strong>data validation and reporting</strong> using Excel and internal healthcare billing platforms to ensure accuracy and compliance.</span></li>
+          <li><span>Contributed to process improvements that helped reduce ageing buckets and improved cash flow for healthcare clients.</span></li>
+        </ul>
+        <div class="ttags">
+          <span class="ttag">Accounts Receivable</span><span class="ttag">Denial Management</span>
+          <span class="ttag">Healthcare Billing</span><span class="ttag">AR Ageing Reports</span>
+          <span class="ttag">Data Validation</span><span class="ttag">Excel</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MaxVal -->
+    <div class="titem reveal">
+      <div class="tdot"></div>
+      <div class="trole">Process Associate</div>
+      <div class="tcompany">MaxVal Group, Inc.</div>
+      <div class="tmeta">
+        <span>📅 Oct 2022 – Sep 2024 · 2 yrs</span>
+        <span>📍 Coimbatore, India (Remote)</span>
+        <span>💼 Full-time</span>
+      </div>
+      <div class="tbody">
+        <ul class="tbullets">
+          <li><span>Designed and deployed <strong>marketing emails</strong> in Salesforce Account Engagement — handling layout, personalisation, scheduling, and performance tracking across campaigns.</span></li>
+          <li><span>Created and scheduled <strong>List Emails</strong> with precise audience selection, A/B testing, and post-send analysis to improve open and click-through rates.</span></li>
+          <li><span>Executed and monitored <strong>IP warming</strong> strategies by gradually ramping send volumes, tracking engagement signals, and maintaining a healthy sender reputation.</span></li>
+          <li><span>Managed <strong>DNS configurations</strong> including SPF, DKIM, and DMARC record setup and validation to ensure email authentication and deliverability compliance.</span></li>
+          <li><span>Performed thorough <strong>data validation</strong> across prospect lists and campaign data — identifying duplicates, correcting field errors, and ensuring data integrity before every send.</span></li>
+        </ul>
+        <div class="ttags">
+          <span class="ttag">Email Marketing</span><span class="ttag">List Emails</span>
+          <span class="ttag">IP Warming</span><span class="ttag">DNS Management</span>
+          <span class="ttag">SPF / DKIM / DMARC</span><span class="ttag">Data Validation</span>
+          <span class="ttag">Account Engagement</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- OPEN TO -->
+<section id="opento">
+  <div class="opento-inner">
+    <div class="opento-text">
+      <div class="section-label reveal">Availability</div>
+      <h2 class="section-title reveal">Open to global<br>opportunities.</h2>
+      <p class="reveal">Actively seeking Senior SFMC/Pardot Specialist or Marketing Automation Consultant roles. Comfortable working remotely or relocating, and able to adapt across time zones and team cultures.</p>
+      <a href="mailto:sharankumarmariappan@gmail.com" class="btn btn-primary reveal" style="display:inline-flex; margin-top:8px;">Get in Touch ↗</a>
+    </div>
+    <div class="mcards reveal">
+      <div class="mcard">
+        <div class="mflag">🇮🇳</div>
+        <div class="minfo">
+          <h4>India</h4>
+          <p>Coimbatore &amp; major metros · On-site or remote</p>
+        </div>
+      </div>
+      <div class="mcard">
+        <div class="mflag">🇪🇺</div>
+        <div class="minfo">
+          <h4>European Union</h4>
+          <p>Remote or relocation · Open to all EU markets</p>
+        </div>
+      </div>
+      <div class="mcard">
+        <div class="mflag">🌎</div>
+        <div class="minfo">
+          <h4>Americas</h4>
+          <p>USA &amp; Canada · Remote-first roles preferred</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label reveal">Academic Background</div>
+  <h2 class="section-title reveal">Education</h2>
+  <div class="edu-card reveal">
+    <div class="edu-icon">🎓</div>
+    <div class="edu-info">
+      <h3>Bachelor of Engineering — Mechatronics</h3>
+      <p class="edu-school">Nehru Institute of Engineering and Technology (Autonomous), Coimbatore</p>
+      <p class="edu-year">Aug 2017 – May 2021</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="fn">Sharan Kumar</div>
+    <div class="fs">Salesforce Marketing Cloud &amp; Pardot Specialist · Coimbatore, India</div>
+  </div>
+  <div class="footer-right">
+    <a href="#hero">Back to Top ↑</a>
+    <a href="https://linkedin.com" target="_blank">LinkedIn ↗</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventL
